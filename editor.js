@@ -105,7 +105,9 @@ const SECTIONS = [
     F.text('site.phone', '전화번호', { max: 20, hint: '비워두면 표시하지 않습니다.' }),
     F.text('site.business.name', '상호', { max: 40 }), F.text('site.business.owner', '대표자', { max: 20 }),
     F.text('site.business.regNo', '사업자등록번호', { max: 20 }), F.text('site.business.address', '사업장 주소', { max: 100 }),
-    F.text('site.business.email', '이메일', { max: 60 }) ] },
+    F.text('site.business.email', '이메일', { max: 60 }),
+    F.list('stats', '실적 숫자 (예: 누적 작업건수)', [F.text('value', '숫자 (실제 숫자만, 예: 1250)', { max: 9, hint: '비워두면 이 항목이 숨겨집니다. 모두 비우면 구역 전체가 숨겨집니다.' }), F.text('suffix', '숫자 뒤 기호 (예: +, 건, %)', { max: 3 }), F.text('label', '설명 (예: 누적 작업건수)', { max: 20 }),
+      F.text('icon', '아이콘 (bucket / building / heart)', { max: 10 })], { min: 0, max: 3 }) ] },
   { id: 'banner', name: '공지 배너', desc: '모든 페이지 맨 위에 한 줄로 나오는 공지입니다. 이벤트·휴무 안내에 쓰세요.', fields: [
     F.toggle('banner.enabled', '배너 보이기'), F.text('banner.text', '배너 문구', { max: 80 }), F.url('banner.link', '누르면 이동할 주소 (선택)') ] },
   { id: 'home', name: '메인페이지', desc: '첫 화면 문구와 서비스 카드 3개입니다.', preview: 'index.html', fields: [
@@ -288,6 +290,7 @@ function validate(c) {
       if (s.id === 'service' && s.options.some(o => !(SERVICE_OPTIONS[k] || []).includes(o.service))) errs.push(`${N} 질문지 1번: 각 선택지의 서비스 분류를 골라주세요.`);
     });
   });
+  (get(c, 'stats') || []).forEach((x, i) => { const v = String(x.value || '').trim(); if (v && !/^[0-9][0-9,]*$/.test(v)) errs.push(`실적 숫자 ${i + 1}번: 숫자만 입력해 주세요.`); });
   if (JSON.stringify(c).length > 280000) errs.push('내용이 너무 깁니다.');
   return errs;
 }
