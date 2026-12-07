@@ -33,6 +33,20 @@ const F = {
   lines: (path, label, o = {}) => ({ t: 'lines', path, label, ...o }),
   list: (path, label, fields, o = {}) => ({ t: 'list', path, label, fields, ...o })
 };
+function lpSections() {
+  const k = 'lp_movein', pv = 'movein.html';
+  return [
+    { id: 'lp_movein', group: '광고 랜딩페이지', name: '입주청소 랜딩', desc: '네이버 광고 등에 연결하는 입주청소 전용 페이지입니다. 전후 사진·FAQ·진행 절차·추가 요금 안내는 [입주청소] 메뉴의 내용을 함께 씁니다.', preview: pv, fields: [
+      F.text(`${k}.kwTemplate`, '검색어 안내 문구', { max: 40, hint: '{kw} 자리에 고객이 검색한 단어가 들어갑니다. 예: ‘{kw}’ 찾고 계셨나요?' }),
+      F.text(`${k}.hero.eyebrow`, '첫 화면 — 작은 제목', { max: 40 }), F.area(`${k}.hero.title`, '첫 화면 — 큰 제목', { required: true, rows: 3 }), F.area(`${k}.hero.lead`, '첫 화면 — 설명 문장', { rows: 2 }),
+      F.text(`${k}.hero.startLabel`, '빠른 시작 질문', { max: 30 }), F.image(`${k}.hero.image`, '첫 화면 — 대표 사진'),
+      F.text(`${k}.price.text`, '최소 가격 표시 (선택)', { max: 40, hint: '예: 25평 기준 30만 원부터 — 비워두면 가격 상자가 숨겨집니다.' }), F.text(`${k}.price.note`, '가격 아래 작은 안내', { max: 80 }),
+      F.list(`${k}.trust`, '안심 카드', [F.text('title', '제목', { required: true, max: 24 }), F.text('desc', '설명', { max: 50 })], { min: 0, max: 4 }),
+      F.area(`${k}.heads.concerns.title`, '고민 구역 제목', { rows: 2 }), F.area(`${k}.heads.work.title`, '사진 구역 제목', { rows: 2 }), F.area(`${k}.heads.process.title`, '절차 구역 제목', { rows: 2 }),
+      F.area(`${k}.heads.extra.title`, '추가 요금 구역 제목', { rows: 2 }), F.area(`${k}.heads.faq.title`, 'FAQ 구역 제목', { rows: 2 }),
+      F.area(`${k}.cta.title`, '마지막 구역 — 제목', { rows: 2 }), F.text(`${k}.cta.lead`, '마지막 구역 — 설명', { max: 80 }) ] }
+  ];
+}
 function officeSections() {
   const k = 'office', name = '정기청소', pv = 'business.html';
   const head = (sec, label, lead = true) => [F.area(`${k}.heads.${sec}.title`, `${label} — 구역 제목`, { rows: 2 })].concat(lead ? [F.area(`${k}.heads.${sec}.lead`, `${label} — 구역 설명`, { rows: 2 })] : []);
@@ -99,6 +113,7 @@ const SECTIONS = [
     F.list('home.services', '서비스 카드', [F.text('title', '서비스 이름', { required: true, max: 20 }), F.text('desc', '한 줄 설명', { max: 40 }), F.image('image', '카드 사진')], { fixed: true }) ] },
   ...pageSections('homecare', '입주청소'),
   ...officeSections(),
+  ...lpSections(),
   ...pageSections('appliance', '가전청소')
 ];
 
@@ -308,7 +323,7 @@ async function publish() {
 }
 
 /* ── 미리보기 ── */
-const PAGES = [['index.html', '메인페이지'], ['homecare.html', '입주청소'], ['business.html', '정기청소'], ['appliance.html', '가전청소']];
+const PAGES = [['index.html', '메인페이지'], ['homecare.html', '입주청소'], ['business.html', '정기청소'], ['appliance.html', '가전청소'], ['movein.html', '입주청소 랜딩']];
 const live = { page: 'index.html', mobile: false, frame: null, focus: null, timer: null };
 let previewFrame = null;
 addEventListener('message', e => {
