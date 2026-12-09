@@ -36,13 +36,16 @@ const F = {
 function lpSections() {
   const k = 'lp_movein', pv = 'movein.html';
   return [
-    { id: 'lp_movein', group: '광고 랜딩페이지', name: '입주청소 랜딩', desc: '네이버 광고 등에 연결하는 입주청소 전용 페이지입니다. 전후 사진·FAQ·진행 절차·추가 요금 안내는 [입주청소] 메뉴의 내용을 함께 씁니다.', preview: pv, fields: [
+    { id: 'lp_movein', group: '광고 랜딩페이지', name: '입주청소 랜딩', desc: '네이버 광고 등에 연결하는 입주청소 전용 페이지입니다. 전후 사진과 작업 디테일 사진은 이 메뉴에서 따로 관리하고, FAQ·진행 절차·추가 요금 안내는 [입주청소] 메뉴의 내용을 함께 씁니다.', preview: pv, fields: [
       F.text(`${k}.kwTemplate`, '검색어 안내 문구', { max: 40, hint: '{kw} 자리에 고객이 검색한 단어가 들어갑니다. 예: ‘{kw}’ 찾고 계셨나요?' }),
       F.text(`${k}.hero.eyebrow`, '첫 화면 — 작은 제목', { max: 40 }), F.area(`${k}.hero.title`, '첫 화면 — 큰 제목', { required: true, rows: 3 }), F.area(`${k}.hero.lead`, '첫 화면 — 설명 문장', { rows: 2 }),
       F.text(`${k}.hero.startLabel`, '빠른 시작 질문', { max: 30 }), F.image(`${k}.hero.image`, '첫 화면 — 대표 사진'),
       F.text(`${k}.price.text`, '최소 가격 표시 (선택)', { max: 40, hint: '예: 25평 기준 30만 원부터 — 비워두면 가격 상자가 숨겨집니다.' }), F.text(`${k}.price.note`, '가격 아래 작은 안내', { max: 80 }),
       F.list(`${k}.trust`, '안심 카드', [F.text('title', '제목', { required: true, max: 24 }), F.text('desc', '설명', { max: 50 })], { min: 0, max: 4 }),
-      F.area(`${k}.heads.concerns.title`, '고민 구역 제목', { rows: 2 }), F.area(`${k}.heads.work.title`, '사진 구역 제목', { rows: 2 }), F.area(`${k}.heads.process.title`, '절차 구역 제목', { rows: 2 }),
+      F.area(`${k}.heads.concerns.title`, '고민 구역 제목', { rows: 2 }), F.area(`${k}.heads.work.title`, '사진 구역 제목', { rows: 2 }), F.text(`${k}.heads.work.lead`, '사진 구역 설명', { max: 60 }),
+      F.list(`${k}.gallery`, '작업 전후 사진', [F.text('title', '공간/제품 이름', { required: true, max: 20 }), F.text('desc', '한 줄 설명', { max: 30 }), F.image('before', '작업 전 (BEFORE)'), F.image('after', '작업 후 (AFTER)')], { min: 0, max: 12, hint: '같은 자리·같은 각도에서 찍은 실제 작업 사진만 올려주세요. 고객 얼굴·주소·호수가 보이지 않게 해주세요.' }),
+      F.area(`${k}.heads.details.title`, '작업 디테일 구역 제목', { rows: 2 }), F.text(`${k}.heads.details.lead`, '작업 디테일 구역 설명', { max: 60 }),
+      F.list(`${k}.details`, '작업 디테일 사진', [F.text('title', '제목', { required: true, max: 20 }), F.text('desc', '설명', { max: 50 }), F.image('image', '사진')], { min: 0, max: 8 }), F.area(`${k}.heads.process.title`, '절차 구역 제목', { rows: 2 }),
       F.area(`${k}.heads.extra.title`, '추가 요금 구역 제목', { rows: 2 }), F.area(`${k}.heads.faq.title`, 'FAQ 구역 제목', { rows: 2 }),
       F.area(`${k}.cta.title`, '마지막 구역 — 제목', { rows: 2 }), F.text(`${k}.cta.lead`, '마지막 구역 — 설명', { max: 80 }) ] }
   ];
@@ -215,7 +218,7 @@ function imageField(obj, path) {
   const box = el('div', { class: 'ed-img' });
   const draw = () => {
     const url = get(obj, path) || ''; box.replaceChildren();
-    box.append(url ? el('img', { src: url, alt: '' }) : el('div', { class: 'ed-noimg' }, '사진 없음'));
+    box.append(url ? el('img', { src: /^(assets|images)\//.test(url) ? SITE_BASE + url : url, alt: '' }) : el('div', { class: 'ed-noimg' }, '사진 없음'));
     const file = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', hidden: true });
     file.addEventListener('change', async () => {
       const f = file.files[0]; if (!f) return;
