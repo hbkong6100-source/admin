@@ -40,6 +40,7 @@ function lpSections() {
       F.text(`${k}.kwTemplate`, '검색어 안내 문구', { max: 40, hint: '{kw} 자리에 고객이 검색한 단어가 들어갑니다. 예: ‘{kw}’ 찾고 계셨나요?' }),
       F.text(`${k}.hero.eyebrow`, '첫 화면 — 작은 제목', { max: 40 }), F.area(`${k}.hero.title`, '첫 화면 — 큰 제목', { required: true, rows: 3 }), F.area(`${k}.hero.lead`, '첫 화면 — 설명 문장', { rows: 2 }),
       F.text(`${k}.hero.startLabel`, '빠른 시작 질문', { max: 30 }), F.image(`${k}.hero.image`, '첫 화면 — 대표 사진'),
+      F.list(`${k}.hero.images`, '첫 화면 — 슬라이드 사진', [F.image('image', '작업 사진')], { min: 0, max: 10, hint: '2장 이상 넣으면 4초마다 바뀌며 나옵니다. 비워두면 위 대표 사진 1장만 보입니다. 고객 얼굴·주소가 보이지 않게 해주세요.' }),
       F.text(`${k}.price.text`, '최소 가격 표시 (선택)', { max: 40, hint: '예: 25평 기준 30만 원부터 — 비워두면 가격 상자가 숨겨집니다.' }), F.text(`${k}.price.note`, '가격 아래 작은 안내', { max: 80 }),
       F.list(`${k}.trust`, '안심 카드', [F.text('title', '제목', { required: true, max: 24 }), F.text('desc', '설명', { max: 50 })], { min: 0, max: 4 }),
       F.area(`${k}.heads.concerns.title`, '고민 구역 제목', { rows: 2 }), F.area(`${k}.heads.work.title`, '사진 구역 제목', { rows: 2 }), F.text(`${k}.heads.work.lead`, '사진 구역 설명', { max: 60 }),
