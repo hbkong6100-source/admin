@@ -63,3 +63,6 @@ end;
 $$;
 revoke all on function public.page_visit_summary(int) from public;
 grant execute on function public.page_visit_summary(int) to authenticated;
+
+-- API가 새 표와 함수를 바로 알아보도록 새로고침합니다.
+notify pgrst, 'reload schema';
