@@ -36,13 +36,17 @@ const F = {
 function lpSections() {
   const k = 'lp_movein', pv = 'movein.html';
   return [
-    { id: 'lp_movein', group: '광고 랜딩페이지', name: '입주청소 랜딩', desc: '네이버 광고 등에 연결하는 입주청소 전용 페이지입니다. 전후 사진·FAQ·진행 절차·추가 요금 안내는 [입주청소] 메뉴의 내용을 함께 씁니다.', preview: pv, fields: [
+    { id: 'lp_movein', group: '광고 랜딩페이지', name: '입주청소 랜딩', desc: '네이버 광고 등에 연결하는 입주청소 전용 페이지입니다. 전후 사진과 작업 디테일 사진은 이 메뉴에서 따로 관리하고, FAQ·진행 절차·추가 요금 안내는 [입주청소] 메뉴의 내용을 함께 씁니다.', preview: pv, fields: [
       F.text(`${k}.kwTemplate`, '검색어 안내 문구', { max: 40, hint: '{kw} 자리에 고객이 검색한 단어가 들어갑니다. 예: ‘{kw}’ 찾고 계셨나요?' }),
       F.text(`${k}.hero.eyebrow`, '첫 화면 — 작은 제목', { max: 40 }), F.area(`${k}.hero.title`, '첫 화면 — 큰 제목', { required: true, rows: 3 }), F.area(`${k}.hero.lead`, '첫 화면 — 설명 문장', { rows: 2 }),
       F.text(`${k}.hero.startLabel`, '빠른 시작 질문', { max: 30 }), F.image(`${k}.hero.image`, '첫 화면 — 대표 사진'),
+      F.list(`${k}.hero.images`, '첫 화면 — 슬라이드 사진', [F.image('image', '작업 사진')], { min: 0, max: 10, hint: '2장 이상 넣으면 4초마다 바뀌며 나옵니다. 비워두면 위 대표 사진 1장만 보입니다. 고객 얼굴·주소가 보이지 않게 해주세요.' }),
       F.text(`${k}.price.text`, '최소 가격 표시 (선택)', { max: 40, hint: '예: 25평 기준 30만 원부터 — 비워두면 가격 상자가 숨겨집니다.' }), F.text(`${k}.price.note`, '가격 아래 작은 안내', { max: 80 }),
       F.list(`${k}.trust`, '안심 카드', [F.text('title', '제목', { required: true, max: 24 }), F.text('desc', '설명', { max: 50 })], { min: 0, max: 4 }),
-      F.area(`${k}.heads.concerns.title`, '고민 구역 제목', { rows: 2 }), F.area(`${k}.heads.work.title`, '사진 구역 제목', { rows: 2 }), F.area(`${k}.heads.process.title`, '절차 구역 제목', { rows: 2 }),
+      F.area(`${k}.heads.concerns.title`, '고민 구역 제목', { rows: 2 }), F.area(`${k}.heads.work.title`, '사진 구역 제목', { rows: 2 }), F.text(`${k}.heads.work.lead`, '사진 구역 설명', { max: 60 }),
+      F.list(`${k}.gallery`, '작업 전후 사진', [F.text('title', '공간/제품 이름', { required: true, max: 20 }), F.text('desc', '한 줄 설명', { max: 30 }), F.image('before', '작업 전 (BEFORE)'), F.image('after', '작업 후 (AFTER)')], { min: 0, max: 12, hint: '같은 자리·같은 각도에서 찍은 실제 작업 사진만 올려주세요. 고객 얼굴·주소·호수가 보이지 않게 해주세요.' }),
+      F.area(`${k}.heads.details.title`, '작업 디테일 구역 제목', { rows: 2 }), F.text(`${k}.heads.details.lead`, '작업 디테일 구역 설명', { max: 60 }),
+      F.list(`${k}.details`, '작업 디테일 사진', [F.text('title', '제목', { required: true, max: 20 }), F.text('desc', '설명', { max: 50 }), F.image('image', '사진')], { min: 0, max: 8 }), F.area(`${k}.heads.process.title`, '절차 구역 제목', { rows: 2 }),
       F.area(`${k}.heads.extra.title`, '추가 요금 구역 제목', { rows: 2 }), F.area(`${k}.heads.faq.title`, 'FAQ 구역 제목', { rows: 2 }),
       F.area(`${k}.cta.title`, '마지막 구역 — 제목', { rows: 2 }), F.text(`${k}.cta.lead`, '마지막 구역 — 설명', { max: 80 }) ] }
   ];
@@ -104,12 +108,19 @@ const SECTIONS = [
     F.url('site.blogUrl', '네이버 블로그 주소'),
     F.text('site.phone', '전화번호', { max: 20, hint: '비워두면 표시하지 않습니다.' }),
     F.text('site.business.name', '상호', { max: 40 }), F.text('site.business.owner', '대표자', { max: 20 }),
-    F.text('site.business.regNo', '사업자등록번호', { max: 20 }), F.text('site.business.address', '사업장 주소', { max: 100 }),
+    F.text('site.business.regNo', '사업자등록번호', { max: 20 }), F.text('site.business.mailOrderNo', '통신판매업 신고번호 (있는 경우)', { max: 30 }), F.text('site.business.privacyOfficer', '개인정보 보호책임자 성명', { max: 20, hint: '개인정보 처리방침과 하단에 표시됩니다. 보통 대표자 본인입니다.' }), F.text('site.business.address', '사업장 주소', { max: 100 }),
     F.text('site.business.email', '이메일', { max: 60 }),
     F.list('stats', '실적 숫자 (예: 누적 작업건수)', [F.text('value', '숫자 (실제 숫자만, 예: 1250)', { max: 9, hint: '비워두면 이 항목이 숨겨집니다. 모두 비우면 구역 전체가 숨겨집니다.' }), F.text('suffix', '숫자 뒤 기호 (예: +, 건, %)', { max: 3 }), F.text('label', '설명 (예: 누적 작업건수)', { max: 20 }),
       F.text('icon', '아이콘 (bucket / building / heart)', { max: 10 })], { min: 0, max: 3 }) ] },
   { id: 'banner', name: '공지 배너', desc: '모든 페이지 맨 위에 한 줄로 나오는 공지입니다. 이벤트·휴무 안내에 쓰세요.', fields: [
     F.toggle('banner.enabled', '배너 보이기'), F.text('banner.text', '배너 문구', { max: 80 }), F.url('banner.link', '누르면 이동할 주소 (선택)') ] },
+  { id: 'tracking', name: '광고 추적 코드', desc: '광고에서 들어온 고객이 견적을 신청하면 각 광고 관리자에 "전환"으로 기록되게 하는 설정입니다. 사용하는 광고의 ID만 입력하세요. 비워둔 항목은 실행되지 않습니다.', fields: [
+    F.text('tracking.naverWa', '네이버 공통 스크립트 ID (s_로 시작)', { max: 40, hint: '네이버 검색광고 > 도구 > 프리미엄 로그분석 / 전환추적 설정에서 확인합니다. 견적 신청 완료 시 "신청/예약" 전환으로 기록됩니다.' }),
+    F.text('tracking.metaPixel', '메타(페이스북·인스타) 픽셀 ID (숫자)', { max: 20, hint: '메타 이벤트 관리자 > 데이터 소스에서 확인합니다. 견적 신청 = Lead, 카톡·전화 클릭 = Contact 로 기록됩니다.' }),
+    F.text('tracking.googleAds', '구글 광고 전환 ID (AW-로 시작)', { max: 20 }),
+    F.text('tracking.googleAdsLeadLabel', '구글 광고 전환 라벨 — 견적 신청', { max: 40, hint: '구글 광고 > 목표 > 전환 > 전환 액션의 "태그 설정"에서 send_to 값의 / 뒤 부분입니다.' }),
+    F.text('tracking.googleAdsContactLabel', '구글 광고 전환 라벨 — 카톡·전화 클릭 (선택)', { max: 40 }),
+    F.text('tracking.ga4', 'GA4 측정 ID (G-로 시작, 선택)', { max: 20, hint: '방문자·유입 경로 분석용입니다.' }) ] },
   { id: 'home', name: '메인페이지', desc: '첫 화면 문구와 서비스 카드 3개입니다.', preview: 'index.html', fields: [
     F.text('home.eyebrow', '작은 제목 (영문)', { max: 40 }), F.area('home.title', '큰 제목', { required: true, rows: 2, hint: '줄바꿈이 그대로 보입니다.' }), F.area('home.lead', '설명 문장', { rows: 2 }),
     F.list('home.services', '서비스 카드', [F.text('title', '서비스 이름', { required: true, max: 20 }), F.text('desc', '한 줄 설명', { max: 40 }), F.image('image', '카드 사진')], { fixed: true }) ] },
@@ -208,7 +219,7 @@ function imageField(obj, path) {
   const box = el('div', { class: 'ed-img' });
   const draw = () => {
     const url = get(obj, path) || ''; box.replaceChildren();
-    box.append(url ? el('img', { src: url, alt: '' }) : el('div', { class: 'ed-noimg' }, '사진 없음'));
+    box.append(url ? el('img', { src: /^(assets|images)\//.test(url) ? SITE_BASE + url : url, alt: '' }) : el('div', { class: 'ed-noimg' }, '사진 없음'));
     const file = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', hidden: true });
     file.addEventListener('change', async () => {
       const f = file.files[0]; if (!f) return;
@@ -291,6 +302,8 @@ function validate(c) {
     });
   });
   (get(c, 'stats') || []).forEach((x, i) => { const v = String(x.value || '').trim(); if (v && !/^[0-9][0-9,]*$/.test(v)) errs.push(`실적 숫자 ${i + 1}번: 숫자만 입력해 주세요.`); });
+  const TR = { naverWa: [/^s_[0-9a-zA-Z]{6,30}$/, '네이버 ID는 s_로 시작해야 합니다.'], metaPixel: [/^[0-9]{10,20}$/, '메타 픽셀 ID는 숫자만 입력합니다.'], googleAds: [/^AW-[0-9]{6,15}$/, '구글 광고 ID는 AW-숫자 형식입니다.'], googleAdsLeadLabel: [/^[A-Za-z0-9_-]{4,40}$/, '구글 전환 라벨 형식을 확인해 주세요.'], googleAdsContactLabel: [/^[A-Za-z0-9_-]{4,40}$/, '구글 전환 라벨 형식을 확인해 주세요.'], ga4: [/^G-[A-Z0-9]{4,20}$/, 'GA4 ID는 G-로 시작합니다.'] };
+  Object.entries(TR).forEach(([k, [re, m]]) => { const v = String(get(c, 'tracking.' + k) || '').trim(); if (v && !re.test(v)) errs.push('광고 추적 코드: ' + m); });
   if (JSON.stringify(c).length > 280000) errs.push('내용이 너무 깁니다.');
   return errs;
 }
@@ -367,12 +380,29 @@ function openPreview() {
   load(); dlg.addEventListener('close', () => { previewFrame = null; });
 }
 
+
+/* 추천 문구 적용: 문구만 새 기본 문구로 바꾸고 사진·사업자 정보·실적 숫자·추적 코드·견적 질문지는 유지 */
+function applyRecommendedCopy(cur) {
+  const KEEP_TOP = ['version', 'site', 'stats', 'tracking', 'banner', 'quote', 'sources', 'business'];
+  const KEEP_LISTS = ['gallery', 'cases'];
+  const IMG = /^(image|before|after)$/;
+  const mc = (d, c, key) => {
+    if (Array.isArray(d)) { if (KEEP_LISTS.includes(key) && Array.isArray(c) && c.length) return c; return d.map((x, i) => mc(x, Array.isArray(c) ? c[i] : undefined, null)); }
+    if (isObj(d)) { const o = Object.assign({}, isObj(c) ? c : {}); Object.keys(d).forEach(k => { o[k] = IMG.test(k) ? ((isObj(c) && c[k]) || d[k]) : mc(d[k], isObj(c) ? c[k] : undefined, k); }); return o; }
+    return d;
+  };
+  const out = clone(cur);
+  Object.keys(DEFAULTS).forEach(k => { if (!KEEP_TOP.includes(k)) out[k] = mc(DEFAULTS[k], cur[k], k); });
+  return out;
+}
 /* ── 게시 기록 ── */
 async function openHistory() {
   let rows = [];
   try { rows = await api('/rest/v1/site_content_history?select=id,published_at,note&order=published_at.desc&limit=30'); }
   catch (e) { msg('기록을 불러오지 못했습니다: ' + e.message, true); return; }
   const list = el('div', { class: 'ed-hist' });
+  list.append(el('div', { class: 'ed-histrow', style: 'border-color:#176b35;background:#f3faf2' }, el('div', {}, el('b', {}, '✨ 추천 문구 적용'), el('small', {}, '모든 페이지 문구를 전문 업체 톤의 새 문구로 바꿉니다. 사진·사업자 정보·실적 숫자·광고 추적 코드·견적 질문지는 그대로 유지됩니다.')),
+    el('button', { type: 'button', disabled: !DEFAULTS, onclick: () => { if (confirm('편집 중인 문구를 추천 문구로 바꿀까요? (미리보기로 확인 후 게시하기 전까지 홈페이지는 바뀌지 않습니다)')) { draft = applyRecommendedCopy(draft); touched(); renderSection(); dlg.close(); msg('추천 문구를 적용했습니다. 오른쪽 미리보기로 확인한 뒤 [홈페이지에 게시]를 눌러주세요.'); } } }, '적용하기')));
   list.append(el('div', { class: 'ed-histrow' }, el('div', {}, el('b', {}, '처음 기본 문구'), el('small', {}, '새 디자인을 만들 때 넣은 기본 내용')),
     el('button', { type: 'button', class: 'secondary', disabled: !DEFAULTS, onclick: () => { if (confirm('편집 중인 내용을 처음 기본 문구로 바꿀까요? (게시하기 전까지 홈페이지는 바뀌지 않습니다)')) { draft = clone(DEFAULTS); touched(); renderSection(); dlg.close(); msg('기본 문구를 불러왔습니다. 확인 후 게시해 주세요.'); } } }, '불러오기')));
   if (!rows.length) list.append(el('p', {}, '아직 게시한 기록이 없습니다.'));
